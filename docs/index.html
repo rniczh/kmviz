@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="author" content="kmviz" />
+  <meta name="keywords" content="kmviz, karnaugh, quine-mccluskey, boolean, webassembly" />
+  <meta name="description" content="Karnaugh map minimizer. Quine-McCluskey in C++, compiled to WebAssembly." />
+  <meta name="viewport" content="width=device-width" />
+  <title>kmviz</title>
+  <link rel="stylesheet"
+    href="https://netdna.bootstrapcdn.com/twitter-bootstrap/2.2.2/css/bootstrap-combined.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="header">
+    <div class="container">
+      <h1>kmviz</h1>
+      <div align="right">
+        <a href="https://github.com/rniczh/kmviz">
+          <font size="4px">kmviz - repo</font>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="container controls">
+      <hr>
+      <p>
+        Enter <strong>minterms</strong> and optional <strong>don't-cares</strong>, or click K-map cells
+        to cycle <code>0</code> / <code>1</code> / <code>X</code>. The Quine-McCluskey solver
+        returns a minimized sum-of-products expression.
+      </p>
+
+      <div class="row-fluid">
+        <div class="span6 column">
+          <h3>Input</h3>
+          <div class="instructions">
+            <p>
+              Variable <code>A</code> is the high bit of the minterm number. Support:
+            </p>
+            <ul>
+              <li>2 to 6 variables on the map</li>
+              <li>don't-cares (<code>X</code>)</li>
+              <li>essential primes, then Petrick / greedy cover</li>
+            </ul>
+            <p>
+              Example: variables <code>4</code>, minterms
+              <code>0, 2, 8, 10, 12, 13, 14, 15</code> → <code>AB + B'D'</code>
+            </p>
+          </div>
+
+          <p>
+            <button id="solve" class="btn btn-primary" type="button">Solve</button>
+            <button id="clear" class="btn" type="button">Clear</button>
+          </p>
+
+          <p>
+            <label for="vars">Variables</label>
+            <select id="vars" class="input-block-level">
+              <option>2</option>
+              <option>3</option>
+              <option selected>4</option>
+              <option>5</option>
+              <option>6</option>
+            </select>
+          </p>
+          <p>
+            <label for="example">Example</label>
+            <select id="example" class="input-block-level"></select>
+          </p>
+          <p>
+            <label for="ones">Minterms (1s)</label>
+            <input id="ones" type="text" class="input-block-level" placeholder="enter minterms here"
+              spellcheck="false" />
+          </p>
+          <p>
+            <label for="dcs">Don't-cares (X)</label>
+            <input id="dcs" type="text" class="input-block-level" placeholder="optional don't-cares"
+              spellcheck="false" />
+          </p>
+        </div>
+
+        <div class="span6 column">
+          <h3>Minimized SOP</h3>
+          <div class="instructions">
+            <p>
+              Output of the Quine-McCluskey cover. Prime implicants and their
+              roles (essential / in cover / unused) are listed below.
+            </p>
+          </div>
+          <p id="expr" class="expr" aria-live="polite">…</p>
+          <h4>Prime implicants</h4>
+          <ul id="primes" class="primes"></ul>
+        </div>
+      </div>
+
+      <p id="error" class="text-error" role="status"></p>
+      <hr />
+    </div>
+
+    <div class="container graph">
+      <h3>K-map</h3>
+      <p>
+        Gray-code order. Opposite edges are adjacent. Groups from the cover are
+        outlined on the map.
+      </p>
+      <div id="maps" class="maps"></div>
+      <div id="legend" class="legend"></div>
+      <br>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="container">
+      <p>
+        <hr>
+        Quine-McCluskey solver compiled to WebAssembly and licensed under
+        <a href="https://mit-license.org/">MIT License</a>.
+      </p>
+    </div>
+  </div>
+
+  <script src="kmviz.js"></script>
+  <script src="app.js"></script>
+  <script src="https://netdna.bootstrapcdn.com/twitter-bootstrap/2.2.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

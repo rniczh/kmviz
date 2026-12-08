@@ -1,0 +1,5 @@
+kmviz
+kmviz_test
+*.o
+.DS_Store
+.vscode
