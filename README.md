@@ -6,6 +6,8 @@ algorithm, written in C++ and compiled to WebAssembly. The page in `docs/`
 lets you click K-map cells or type minterm lists and shows the sum-of-products (SOP)
 expression, the prime implicants, and the groups drawn on the map.
 
+Try it live: [rniczh.github.io/kmviz](https://rniczh.github.io/kmviz) 🎉
+
 What it minimizes
 =================
 
